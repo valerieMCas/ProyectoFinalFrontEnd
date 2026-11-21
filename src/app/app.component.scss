@@ -1,0 +1,39 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-width: 0;
+  padding-top: var(--mobile-header-height);
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: var(--spacing-md);
+}
+
+@media (min-width: 768px) {
+  .app-layout {
+    padding-top: 0;
+    margin-left: var(--sidebar-width-tablet);
+  }
+
+  .main-content {
+    padding: var(--spacing-lg);
+  }
+}
+
+@media (min-width: 1280px) {
+  .app-layout {
+    margin-left: var(--sidebar-width);
+  }
+
+  .main-content {
+    padding: var(--spacing-xl);
+  }
+}
