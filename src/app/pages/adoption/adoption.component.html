@@ -1,0 +1,228 @@
+
+<div class="adoption-page">
+
+  <header class="adoption-header">
+
+    <!-- Logo original de Webllitas -->
+
+    <div class="brand">
+
+      <img
+        src="images/logo/logo-webllitas.png"
+        alt="Logo de Webllitas"
+        class="brand-logo"
+      />
+
+    </div>
+
+    <!-- Título, buscador y filtros -->
+
+    <div class="header-content">
+
+      <section
+        class="page-introduction"
+        aria-labelledby="adoption-title"
+      >
+
+        <h1 id="adoption-title">
+          Encuentra tu nueva huellita
+        </h1>
+
+        <p>
+          Conoce las mascotas que están esperando
+          una nueva oportunidad y un hogar lleno de amor.
+        </p>
+
+      </section>
+
+      <section
+        class="filter-section"
+        aria-label="Filtros de mascotas"
+      >
+
+        <div class="search-box" role="search">
+
+          <svg
+            viewBox="0 0 24 24"
+            class="search-icon"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="10" cy="10" r="7" />
+            <path d="M15 15l6 6" />
+          </svg>
+
+          <input
+            #searchInput
+            type="search"
+            placeholder="Buscar mascota..."
+            aria-label="Buscar por nombre, raza o especie"
+            [value]="searchTerm()"
+            (input)="updateSearch(searchInput.value)"
+          />
+
+        </div>
+
+        <div
+          class="species-filters"
+          role="group"
+          aria-label="Filtrar por especie"
+        >
+
+          @for (filter of filters; track filter.value) {
+
+            <button
+              type="button"
+              class="filter-button"
+              [class.active]="selectedSpecies() === filter.value"
+              [attr.aria-pressed]="selectedSpecies() === filter.value"
+              (click)="selectSpecies(filter.value)"
+            >
+              {{ filter.label }}
+            </button>
+
+          }
+
+        </div>
+
+      </section>
+
+    </div>
+
+  </header>
+
+  <!-- Listado de mascotas disponibles -->
+
+  <section
+    class="pets-section"
+    aria-label="Mascotas disponibles"
+  >
+
+    <p
+      class="results-counter"
+      aria-live="polite"
+    >
+      {{ filteredPets().length }}
+      {{ filteredPets().length === 1
+        ? 'mascota disponible'
+        : 'mascotas disponibles' }}
+      para adopción
+    </p>
+
+    @if (filteredPets().length > 0) {
+
+      <div class="pets-grid">
+
+        @for (pet of filteredPets(); track pet.id) {
+
+          <div class="pet-item">
+
+            <app-pet-card [pet]="pet" />
+
+            <button
+              type="button"
+              class="details-button"
+              [attr.aria-label]="
+                (selectedPet()?.id === pet.id
+                  ? 'Ocultar detalles de '
+                  : 'Ver detalles de ') + pet.name
+              "
+              [attr.aria-expanded]="selectedPet()?.id === pet.id"
+              (click)="selectedPet()?.id === pet.id
+                ? closeDetails()
+                : showDetails(pet)"
+            >
+              {{ selectedPet()?.id === pet.id
+                ? 'Ocultar detalles'
+                : 'Ver detalles' }}
+            </button>
+
+            @if (selectedPet()?.id === pet.id) {
+
+              <section
+                class="pet-details-panel"
+                [attr.aria-label]="'Información de ' + pet.name"
+              >
+
+                <h2>Conoce a {{ pet.name }}</h2>
+
+                <p>{{ pet.description }}</p>
+
+                <dl>
+
+                  <dt>Nombre</dt>
+                  <dd>{{ pet.name }}</dd>
+
+                  <dt>Edad</dt>
+                  <dd>{{ pet.age }}</dd>
+
+                  <dt>Especie</dt>
+                  <dd>{{ pet.species }}</dd>
+
+                  <dt>Raza</dt>
+                  <dd>{{ pet.breed }}</dd>
+
+                  <dt>Estado</dt>
+                  <dd>Disponible para adopción</dd>
+
+                </dl>
+
+                <button
+                  type="button"
+                  class="close-button"
+                  (click)="closeDetails()"
+                >
+                  Cerrar detalles
+                </button>
+
+              </section>
+
+            }
+
+          </div>
+
+        }
+
+      </div>
+
+    } @else {
+
+      <div class="empty-state">
+
+        <svg
+          viewBox="0 0 24 24"
+          class="empty-icon"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <circle cx="10" cy="10" r="7" />
+          <path d="M15 15l6 6" />
+        </svg>
+
+        <h2>No encontramos mascotas</h2>
+
+        <p>
+          Intenta cambiar los filtros o realizar
+          una nueva búsqueda.
+        </p>
+
+        <button
+          type="button"
+          class="details-button"
+          (click)="clearFilters()"
+        >
+          Limpiar filtros
+        </button>
+
+      </div>
+
+    }
+
+  </section>
+
+</div>

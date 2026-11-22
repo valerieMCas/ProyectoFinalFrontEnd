@@ -1,0 +1,401 @@
+
+:host {
+  display: block;
+  min-width: 0;
+
+  --adoption-green: #209c73;
+  --adoption-green-dark: #117957;
+  --adoption-white: #ffffff;
+  --adoption-text: #1f2937;
+  --adoption-muted: #6b7280;
+  --adoption-border: #9ca3af;
+  --adoption-divider: #d1d5db;
+  --adoption-radius: 10px;
+}
+
+.adoption-page {
+  width: 100%;
+  min-width: 0;
+  max-width: 1800px;
+  margin-inline: auto;
+  font-family: inherit;
+}
+
+.adoption-page,
+.adoption-page * {
+  box-sizing: border-box;
+}
+
+/* Encabezado y distribución del logo */
+
+.adoption-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 24px;
+  padding-bottom: 28px;
+  border-bottom: 2px solid var(--adoption-border);
+}
+
+.brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+
+.brand-logo {
+  display: block;
+  width: 240px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.header-content {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Título y descripción */
+
+.page-introduction {
+  margin-bottom: 28px;
+}
+
+.page-introduction h1 {
+  margin: 0 0 12px;
+  color: var(--adoption-green);
+  font-family: inherit;
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.page-introduction p {
+  margin: 0;
+  color: var(--adoption-muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Buscador */
+
+.filter-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 16px;
+  background: var(--adoption-white);
+  border: 1.5px solid var(--adoption-border);
+  border-radius: 30px;
+}
+
+.search-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--adoption-muted);
+}
+
+.search-box input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--adoption-text);
+  font: inherit;
+}
+
+.search-box input::placeholder {
+  color: var(--adoption-muted);
+}
+
+.search-box:focus-within {
+  border-color: var(--adoption-green);
+  outline: 2px solid var(--adoption-green);
+}
+
+/* Filtros por especie */
+
+.species-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-button {
+  min-height: 44px;
+  padding: 10px 20px;
+  background: var(--adoption-white);
+  border: 1.5px solid var(--adoption-border);
+  border-radius: 30px;
+  color: var(--adoption-text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.filter-button:hover {
+  background: #e8f5ef;
+  border-color: var(--adoption-green);
+}
+
+.filter-button.active {
+  background: var(--adoption-green-dark);
+  border-color: var(--adoption-green-dark);
+  color: var(--adoption-white);
+}
+
+/* Listado de mascotas */
+
+.pets-section {
+  min-width: 0;
+  padding-top: 8px;
+}
+
+.results-counter {
+  margin: 0 0 24px;
+  color: var(--adoption-muted);
+  font-size: 15px;
+}
+
+.pets-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+  min-width: 0;
+}
+
+.pet-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pet-item app-pet-card {
+  display: block;
+  min-width: 0;
+  height: auto;
+}
+
+/* Botones de detalles */
+
+.details-button,
+.close-button {
+  min-height: 44px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--adoption-green-dark);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.details-button {
+  width: 100%;
+  background: var(--adoption-green-dark);
+  color: var(--adoption-white);
+}
+
+.details-button:hover {
+  background: #0d6246;
+}
+
+.close-button {
+  width: 100%;
+  background: var(--adoption-white);
+  color: var(--adoption-green-dark);
+}
+
+.close-button:hover {
+  background: #e8f5ef;
+}
+
+/* Información de la mascota */
+
+.pet-details-panel {
+  padding: 20px;
+  background: var(--adoption-white);
+  border: 1px solid var(--adoption-border);
+  border-radius: var(--adoption-radius);
+  overflow-wrap: anywhere;
+}
+
+.pet-details-panel h2 {
+  margin: 0 0 14px;
+  color: var(--adoption-green-dark);
+  font-size: 21px;
+}
+
+.pet-details-panel p {
+  margin: 0 0 18px;
+  color: var(--adoption-muted);
+  line-height: 1.5;
+}
+
+.pet-details-panel dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  margin: 0 0 20px;
+}
+
+.pet-details-panel dt {
+  color: var(--adoption-text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.pet-details-panel dd {
+  margin: 0 0 8px;
+  color: var(--adoption-muted);
+  font-size: 14px;
+}
+
+/* Estado sin resultados */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 36px 20px;
+  background: var(--adoption-white);
+  border: 1px solid var(--adoption-border);
+  border-radius: var(--adoption-radius);
+  text-align: center;
+}
+
+.empty-icon {
+  width: 56px;
+  height: 56px;
+  color: var(--adoption-green);
+}
+
+.empty-state h2 {
+  margin: 0;
+  color: var(--adoption-text);
+  font-size: 22px;
+}
+
+.empty-state p {
+  margin: 0;
+  color: var(--adoption-muted);
+  line-height: 1.5;
+}
+
+.empty-state .details-button {
+  width: auto;
+  margin-top: 10px;
+}
+
+/* Accesibilidad */
+
+.filter-button:focus-visible,
+.details-button:focus-visible,
+.close-button:focus-visible {
+  outline: 3px solid var(--adoption-green-dark);
+  outline-offset: 3px;
+}
+
+/* Tabletas */
+
+@media (min-width: 768px) {
+
+  .adoption-header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .brand-logo {
+    width: 280px;
+  }
+
+  .search-box {
+    max-width: 500px;
+  }
+
+  .pets-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+/* Escritorio */
+
+@media (min-width: 1280px) {
+
+  .adoption-header {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 2.5fr);
+
+    gap: 40px;
+  }
+
+  .brand-logo {
+    width: 320px;
+  }
+
+  .search-box {
+    max-width: 600px;
+  }
+
+  .pets-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .page-introduction {
+    margin-bottom: 24px;
+  }
+
+}
+
+/* Escritorios grandes */
+
+@media (min-width: 1600px) {
+
+  .adoption-header {
+    gap: 50px;
+  }
+
+  .brand-logo {
+    width: 360px;
+  }
+
+  .pets-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+}
+
+/* Preferencias de accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .filter-button,
+  .details-button,
+  .close-button {
+    transition: none;
+  }
+
+}
