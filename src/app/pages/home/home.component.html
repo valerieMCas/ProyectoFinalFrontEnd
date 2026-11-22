@@ -1,0 +1,211 @@
+<div class="home-page">
+
+  <header class="home-header">
+
+    <h1 class="brand">
+      <img
+        src="images/logo/logo-webllitas.png"
+        alt="Webllitas"
+        class="brand-logo"
+      />
+    </h1>
+
+    <div class="search-box" role="search">
+
+      <svg
+        viewBox="0 0 24 24"
+        class="search-icon"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <circle cx="10" cy="10" r="7" />
+        <path d="M15 15l6 6" />
+      </svg>
+
+      <input
+        #searchInput
+        type="search"
+        placeholder="Buscar mascota..."
+        aria-label="Buscar mascota por nombre, raza o especie"
+        [value]="searchTerm()"
+        (input)="updateSearch(searchInput.value)"
+      />
+
+    </div>
+
+  </header>
+
+  <section
+    class="hero-section"
+    aria-labelledby="description-title"
+  >
+
+    <div class="hero-banner">
+
+      <img
+        src="images/banners/banner-perros.jpg"
+        alt="Tres perros que buscan una oportunidad de encontrar un hogar"
+        class="banner-image"
+        fetchpriority="high"
+      />
+
+    </div>
+
+    <article class="description-card">
+
+      <h2 id="description-title">
+        Descripción
+      </h2>
+
+      <p>
+        Webllitas es una página web creada para ayudar
+        a los animales y facilitar su encuentro con un
+        nuevo hogar. En ella, los usuarios pueden publicar
+        animales en adopción, reportar mascotas perdidas
+        y registrar animales encontrados, creando una
+        comunidad que ayude a reunir a las mascotas con
+        sus familias y brindarles nuevas oportunidades
+        de vida.
+      </p>
+
+    </article>
+
+  </section>
+
+  <section
+    class="adoption-section"
+    aria-labelledby="adoption-title"
+  >
+
+    <h2
+      id="adoption-title"
+      class="section-title"
+    >
+      Adopta tu huellita
+    </h2>
+
+    <div
+      class="search-results"
+      aria-live="polite"
+    >
+      @if (searchTerm().trim()) {
+        <p>
+          {{ filteredPets().length }}
+          mascotas encontradas
+        </p>
+      }
+    </div>
+
+    @if (filteredPets().length > 0) {
+
+      <div class="carousel-container">
+
+        <button
+          type="button"
+          class="carousel-button"
+          aria-label="Ver mascotas anteriores"
+          (click)="scrollCarousel(petCarousel, 'left')"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+
+        </button>
+
+        <div
+          #petCarousel
+          class="pet-carousel"
+          role="region"
+          aria-label="Mascotas disponibles para adopción"
+          tabindex="0"
+        >
+
+          @for (pet of filteredPets(); track pet.id) {
+
+            <app-pet-card [pet]="pet" />
+
+          }
+
+        </div>
+
+        <button
+          type="button"
+          class="carousel-button"
+          aria-label="Ver siguientes mascotas"
+          (click)="scrollCarousel(petCarousel, 'right')"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+
+        </button>
+
+      </div>
+
+    } @else {
+
+      <div class="empty-state">
+
+        <h3>No encontramos mascotas</h3>
+
+        <p>
+          Intenta buscar con otro nombre, raza o especie.
+        </p>
+
+        <button
+          type="button"
+          class="clear-button"
+          (click)="updateSearch('')"
+        >
+          Limpiar búsqueda
+        </button>
+
+      </div>
+
+    }
+
+  </section>
+
+  <section
+    class="home-actions"
+    aria-label="Acciones principales"
+  >
+
+    <a
+      routerLink="/busqueda"
+      class="action-button action-primary"
+    >
+      Busca tu mascota ideal
+    </a>
+
+    <a
+      routerLink="/registro-mascota"
+      class="action-button action-secondary"
+    >
+      Registra para adoptar
+    </a>
+
+  </section>
+
+</div>

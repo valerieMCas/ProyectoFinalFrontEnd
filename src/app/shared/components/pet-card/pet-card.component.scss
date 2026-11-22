@@ -1,0 +1,77 @@
+:host {
+  display: block;
+  min-width: 0;
+  height: 100%;
+}
+
+.pet-card {
+  height: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #9ca3af;
+  border-radius: 14px;
+  box-shadow: 0 4px 5px rgba(0, 0, 0, 0.18);
+  transition: transform 180ms ease,
+              box-shadow 180ms ease;
+}
+
+.pet-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 7px 12px rgba(0, 0, 0, 0.18);
+}
+
+.pet-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-bottom: 1px solid #9ca3af;
+}
+
+.pet-information {
+  padding: 12px;
+}
+
+.pet-name {
+  margin: 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #d1d5db;
+  color: #1f2937;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.pet-details {
+  padding-top: 8px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.pet-age {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-icon {
+  width: 17px;
+  height: 17px;
+  color: #1f2937;
+  flex-shrink: 0;
+}
+
+.pet-breed {
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-card {
+    transition: none;
+  }
+
+  .pet-card:hover {
+    transform: none;
+  }
+}

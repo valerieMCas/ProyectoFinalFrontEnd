@@ -1,0 +1,45 @@
+<article class="pet-card">
+
+  <img
+    class="pet-image"
+    [src]="pet().image"
+    [alt]="'Fotografía de ' + pet().name"
+    loading="lazy"
+  />
+
+  <div class="pet-information">
+
+    <h3 class="pet-name">
+      {{ pet().name }}
+    </h3>
+
+    <div class="pet-details">
+
+      <div class="pet-age">
+
+        <span>{{ pet().age }}</span>
+
+        <svg
+          viewBox="0 0 24 24"
+          class="user-icon"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <circle cx="12" cy="7" r="4" />
+          <path d="M5 21v-3a7 7 0 0 1 14 0v3" />
+        </svg>
+
+      </div>
+
+      <p class="pet-breed">
+        {{ pet().breed }}
+      </p>
+
+    </div>
+
+  </div>
+
+</article>
