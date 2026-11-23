@@ -1,0 +1,541 @@
+
+<div class="register-page">
+
+  <!-- Logo -->
+
+  <div class="brand">
+
+    <img
+      src="images/logo/logo-webllitas.png"
+      alt="Logo de Webllitas"
+      class="brand-logo"
+    />
+
+  </div>
+
+  <!-- Tarjeta principal -->
+
+  <section
+    class="register-card"
+    aria-labelledby="register-title"
+  >
+
+    <header class="register-header">
+
+      <h1 id="register-title">
+        Crea tu cuenta
+      </h1>
+
+      <p>
+        Haz parte de nuestra comunidad y ayuda
+        a cambiar la historia de muchas huellitas.
+      </p>
+
+    </header>
+
+    @if (successMessage()) {
+
+      <!-- Registro exitoso -->
+
+      <div
+        class="success-container"
+        role="status"
+      >
+
+        <div class="success-icon">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+
+            <circle cx="12" cy="12" r="9" />
+
+            <path d="M8 12l3 3 5-6" />
+
+          </svg>
+
+        </div>
+
+        <h2>¡Bienvenido a Webllitas!</h2>
+
+        <p>{{ successMessage() }}</p>
+
+        <p>
+          Ya puedes iniciar sesión con tu correo
+          electrónico y contraseña.
+        </p>
+
+        <a
+          routerLink="/login"
+          class="primary-button"
+        >
+          Iniciar sesión
+        </a>
+
+      </div>
+
+    } @else {
+
+      <!-- Formulario -->
+
+      <form
+        [formGroup]="registerForm"
+        (ngSubmit)="register()"
+        (input)="clearMessages()"
+        novalidate
+      >
+
+        @if (errorMessage()) {
+
+          <div
+            class="alert-error"
+            role="alert"
+          >
+            {{ errorMessage() }}
+          </div>
+
+        }
+
+        <!-- Nombre completo -->
+
+        <div class="form-field">
+
+          <label for="name">
+            Nombre completo
+            <span class="required">*</span>
+          </label>
+
+          <div
+            class="input-container"
+            [class.invalid]="getError('name')"
+          >
+
+            <svg
+              class="field-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+
+              <circle cx="12" cy="7" r="4" />
+
+              <path
+                d="M4 21v-2a8 8 0 0 1 16 0v2"
+              />
+
+            </svg>
+
+            <input
+              id="name"
+              type="text"
+              formControlName="name"
+              placeholder="Ingresa tu nombre"
+              autocomplete="name"
+              maxlength="80"
+              required
+              [attr.aria-invalid]="!!getError('name')"
+              [attr.aria-describedby]="
+                getError('name') ? 'name-error' : null
+              "
+            />
+
+          </div>
+
+          @if (getError('name')) {
+
+            <span
+              class="field-error"
+              id="name-error"
+            >
+              {{ getError('name') }}
+            </span>
+
+          }
+
+        </div>
+
+        <!-- Correo electrónico -->
+
+        <div class="form-field">
+
+          <label for="email">
+            Correo electrónico
+            <span class="required">*</span>
+          </label>
+
+          <div
+            class="input-container"
+            [class.invalid]="getError('email')"
+          >
+
+            <svg
+              class="field-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+
+              <rect
+                x="3"
+                y="5"
+                width="18"
+                height="14"
+                rx="2"
+              />
+
+              <path d="M3 7l9 6 9-6" />
+
+            </svg>
+
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="ejemplo@correo.com"
+              autocomplete="email"
+              maxlength="254"
+              required
+              [attr.aria-invalid]="!!getError('email')"
+              [attr.aria-describedby]="
+                getError('email') ? 'email-error' : null
+              "
+            />
+
+          </div>
+
+          @if (getError('email')) {
+
+            <span
+              class="field-error"
+              id="email-error"
+            >
+              {{ getError('email') }}
+            </span>
+
+          }
+
+        </div>
+
+        <!-- Contraseña -->
+
+        <div class="form-field">
+
+          <label for="password">
+            Contraseña
+            <span class="required">*</span>
+          </label>
+
+          <div
+            class="input-container"
+            [class.invalid]="getError('password')"
+          >
+
+            <svg
+              class="field-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+
+              <rect
+                x="4"
+                y="10"
+                width="16"
+                height="11"
+                rx="2"
+              />
+
+              <path
+                d="M8 10V7a4 4 0 0 1 8 0v3"
+              />
+
+            </svg>
+
+            <input
+              id="password"
+              [type]="showPassword() ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="Ingresa tu contraseña"
+              autocomplete="new-password"
+              maxlength="64"
+              required
+              [attr.aria-invalid]="!!getError('password')"
+              [attr.aria-describedby]="
+                getError('password')
+                  ? 'password-hint password-error'
+                  : 'password-hint'
+              "
+            />
+
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="togglePassword()"
+              [disabled]="isSubmitting()"
+              [attr.aria-label]="
+                showPassword()
+                  ? 'Ocultar contraseña'
+                  : 'Mostrar contraseña'
+              "
+            >
+
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+
+                <path
+                  d="M2 12s3.5-7 10-7
+                  10 7 10 7-3.5 7-10 7
+                  S2 12 2 12z"
+                />
+
+                <circle cx="12" cy="12" r="3" />
+
+                @if (showPassword()) {
+
+                  <path d="M3 3l18 18" />
+
+                }
+
+              </svg>
+
+            </button>
+
+          </div>
+
+          <span
+            class="field-hint"
+            id="password-hint"
+          >
+            Entre 8 y 64 caracteres.
+          </span>
+
+          @if (getError('password')) {
+
+            <span
+              class="field-error"
+              id="password-error"
+            >
+              {{ getError('password') }}
+            </span>
+
+          }
+
+        </div>
+
+        <!-- Confirmar contraseña -->
+
+        <div class="form-field">
+
+          <label for="confirmPassword">
+            Confirmar contraseña
+            <span class="required">*</span>
+          </label>
+
+          <div
+            class="input-container"
+            [class.invalid]="getError('confirmPassword')"
+          >
+
+            <svg
+              class="field-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+
+              <rect
+                x="4"
+                y="10"
+                width="16"
+                height="11"
+                rx="2"
+              />
+
+              <path
+                d="M8 10V7a4 4 0 0 1 8 0v3"
+              />
+
+            </svg>
+
+            <input
+              id="confirmPassword"
+              [type]="
+                showConfirmPassword()
+                  ? 'text'
+                  : 'password'
+              "
+              formControlName="confirmPassword"
+              placeholder="Repite tu contraseña"
+              autocomplete="new-password"
+              maxlength="64"
+              required
+              [attr.aria-invalid]="
+                !!getError('confirmPassword')
+              "
+              [attr.aria-describedby]="
+                getError('confirmPassword')
+                  ? 'confirm-password-error'
+                  : null
+              "
+            />
+
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="toggleConfirmPassword()"
+              [disabled]="isSubmitting()"
+              [attr.aria-label]="
+                showConfirmPassword()
+                  ? 'Ocultar confirmación de contraseña'
+                  : 'Mostrar confirmación de contraseña'
+              "
+            >
+
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+
+                <path
+                  d="M2 12s3.5-7 10-7
+                  10 7 10 7-3.5 7-10 7
+                  S2 12 2 12z"
+                />
+
+                <circle cx="12" cy="12" r="3" />
+
+                @if (showConfirmPassword()) {
+
+                  <path d="M3 3l18 18" />
+
+                }
+
+              </svg>
+
+            </button>
+
+          </div>
+
+          @if (getError('confirmPassword')) {
+
+            <span
+              class="field-error"
+              id="confirm-password-error"
+            >
+              {{ getError('confirmPassword') }}
+            </span>
+
+          }
+
+        </div>
+
+        <!-- Botón de registro -->
+
+        <button
+          type="submit"
+          class="primary-button"
+          [disabled]="
+            registerForm.invalid ||
+            isSubmitting()
+          "
+        >
+
+          @if (isSubmitting()) {
+
+            <span
+              class="spinner"
+              aria-hidden="true"
+            ></span>
+
+            Creando cuenta...
+
+          } @else {
+
+            Registrarme
+
+          }
+
+        </button>
+
+        <p class="required-note">
+          Los campos marcados con * son obligatorios.
+        </p>
+
+      </form>
+
+      <!-- Acceso al inicio de sesión -->
+
+      <div class="login-section">
+
+        <p>¿Ya tienes una cuenta?</p>
+
+        <a routerLink="/login">
+          Inicia sesión
+        </a>
+
+      </div>
+
+    }
+
+  </section>
+
+  <!-- Volver al inicio -->
+
+  <a
+    routerLink="/inicio"
+    class="back-link"
+  >
+
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+
+      <path d="M19 12H5M12 19l-7-7 7-7" />
+
+    </svg>
+
+    Volver al inicio
+
+  </a>
+
+</div>
