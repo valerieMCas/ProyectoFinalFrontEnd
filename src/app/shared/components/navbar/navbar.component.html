@@ -1,0 +1,294 @@
+
+<header class="mobile-header">
+
+  <a
+    routerLink="/inicio"
+    class="mobile-brand"
+    (click)="closeMenu()"
+  >
+    Webllitas
+  </a>
+
+  <button
+    type="button"
+    class="menu-toggle"
+    (click)="toggleMenu()"
+    [attr.aria-expanded]="menuOpen()"
+    [attr.aria-label]="
+      menuOpen() ? 'Cerrar menú' : 'Abrir menú'
+    "
+    aria-controls="main-navigation"
+  >
+
+    @if (menuOpen()) {
+
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
+
+    } @else {
+
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 6h18M3 12h18M3 18h18" />
+      </svg>
+
+    }
+
+  </button>
+
+</header>
+
+<nav
+  id="main-navigation"
+  class="sidebar"
+  [class.is-open]="menuOpen()"
+  aria-label="Navegación principal"
+  (keydown.escape)="closeMenu()"
+>
+
+  <!-- Navegación principal -->
+
+  <ul class="navigation-list">
+
+    @for (item of navigationItems; track item.route) {
+
+      <li class="navigation-item">
+
+        <a
+          [routerLink]="item.route"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="navigation-link"
+          (click)="closeMenu()"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            class="navigation-icon"
+            aria-hidden="true"
+          >
+
+            @switch (item.icon) {
+
+              @case ('home') {
+
+                <path
+                  d="M3 10l9-7 9 7v11h-6v-7H9v7H3z"
+                />
+
+              }
+
+              @case ('paw') {
+
+                <circle cx="5" cy="8" r="2" />
+
+                <circle cx="10" cy="4" r="2" />
+
+                <circle cx="15" cy="4" r="2" />
+
+                <circle cx="20" cy="8" r="2" />
+
+                <path
+                  d="M7 17c0-3 3-6 5-6s5 3 5 6
+                  c0 4-3 3-5 2-2 1-5 2-5-2z"
+                />
+
+              }
+
+              @case ('register') {
+
+                <rect
+                  x="5"
+                  y="3"
+                  width="14"
+                  height="18"
+                  rx="2"
+                />
+
+                <path d="M12 8v8M8 12h8" />
+
+              }
+
+              @case ('search') {
+
+                <circle cx="10" cy="10" r="6" />
+
+                <path d="M15 15l6 6" />
+
+              }
+
+              @case ('info') {
+
+                <circle cx="12" cy="12" r="9" />
+
+                <path d="M12 11v6M12 7h.01" />
+
+              }
+
+            }
+
+          </svg>
+
+          <span>{{ item.label }}</span>
+
+        </a>
+
+      </li>
+
+    }
+
+  </ul>
+
+  <!-- Navegación del usuario -->
+
+  <div class="user-navigation">
+
+    @if (user(); as currentUser) {
+
+      <!-- Usuario autenticado -->
+
+      <a
+        routerLink="/perfil"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        class="navigation-link user-profile-link"
+        (click)="closeMenu()"
+      >
+
+        <div class="user-avatar">
+
+          @if (currentUser.avatar) {
+
+            <img
+              [src]="currentUser.avatar"
+              alt="Fotografía de perfil"
+              class="user-avatar-image"
+            />
+
+          } @else {
+
+            <span aria-hidden="true">
+              {{ initials() }}
+            </span>
+
+          }
+
+        </div>
+
+        <div class="user-information">
+
+          <span
+            class="user-name"
+            [attr.title]="currentUser.name"
+          >
+            {{ currentUser.name }}
+          </span>
+
+          <small class="user-caption">
+            Mi perfil
+          </small>
+
+        </div>
+
+      </a>
+
+      <!-- Confirmación de cierre de sesión -->
+
+      @if (showLogoutConfirmation()) {
+
+        <div class="logout-confirmation">
+
+          <p>¿Deseas cerrar sesión?</p>
+
+          <div class="logout-actions">
+
+            <button
+              type="button"
+              class="cancel-button"
+              (click)="cancelLogout()"
+            >
+              Cancelar
+            </button>
+
+            <button
+              type="button"
+              class="confirm-button"
+              (click)="logout()"
+            >
+              Confirmar
+            </button>
+
+          </div>
+
+        </div>
+
+      } @else {
+
+        <button
+          type="button"
+          class="logout-button"
+          (click)="openLogoutConfirmation()"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            class="navigation-icon"
+            aria-hidden="true"
+          >
+
+            <path
+              d="M10 17l5-5-5-5M15 12H3
+              M15 3h4a2 2 0 0 1 2 2v14
+              a2 2 0 0 1-2 2h-4"
+            />
+
+          </svg>
+
+          <span>Cerrar sesión</span>
+
+        </button>
+
+      }
+
+    } @else {
+
+      <!-- Usuario sin sesión -->
+
+      <a
+        routerLink="/login"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        class="navigation-link"
+        (click)="closeMenu()"
+      >
+
+        <svg
+          viewBox="0 0 24 24"
+          class="navigation-icon"
+          aria-hidden="true"
+        >
+
+          <circle cx="12" cy="7" r="4" />
+
+          <path d="M4 22v-3a8 8 0 0116 0v3" />
+
+        </svg>
+
+        <div class="user-information">
+
+          <span>Usuario</span>
+
+          <small class="user-caption">
+            Iniciar sesión
+          </small>
+
+        </div>
+
+      </a>
+
+    }
+
+  </div>
+
+</nav>

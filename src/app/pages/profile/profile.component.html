@@ -1,0 +1,567 @@
+
+<div class="profile-page">
+
+  <!-- Encabezado -->
+
+  <header class="profile-header">
+
+    <div class="brand">
+
+      <img
+        src="images/logo/logo-webllitas.png"
+        alt="Logo de Webllitas"
+        class="brand-logo"
+      />
+
+    </div>
+
+    <div class="header-content">
+
+      <h1>Mi perfil</h1>
+
+      <p>
+        Consulta la información de tu cuenta
+        y administra tu sesión en Webllitas.
+      </p>
+
+    </div>
+
+  </header>
+
+  @if (user(); as currentUser) {
+
+    <!-- Información del usuario -->
+
+    <section
+      class="profile-card"
+      aria-labelledby="personal-title"
+    >
+
+      <div class="user-summary">
+
+        <div class="avatar-section">
+
+          <div class="avatar">
+
+            @if (currentUser.avatar) {
+
+              <img
+                [src]="currentUser.avatar"
+                alt="Fotografía de perfil"
+                class="avatar-image"
+              />
+
+            } @else {
+
+              <span aria-hidden="true">
+                {{ initials() }}
+              </span>
+
+            }
+
+          </div>
+
+          <button
+            type="button"
+            class="avatar-button"
+            (click)="openAvatarEditor()"
+            [attr.aria-expanded]="showAvatarEditor()"
+          >
+
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+
+              <path
+                d="M4 7h4l2-3h4l2 3h4
+                a2 2 0 0 1 2 2v10
+                a2 2 0 0 1-2 2H4
+                a2 2 0 0 1-2-2V9
+                a2 2 0 0 1 2-2z"
+              />
+
+              <circle cx="12" cy="14" r="4" />
+
+            </svg>
+
+            @if (currentUser.avatar) {
+              Cambiar foto
+            } @else {
+              Agregar foto
+            }
+
+          </button>
+
+        </div>
+
+        <div class="user-heading">
+
+          <h2>{{ currentUser.name }}</h2>
+
+          <p>Miembro de Webllitas</p>
+
+          @if (isAuthenticated()) {
+
+            <span class="session-status">
+
+              <span
+                class="status-dot"
+                aria-hidden="true"
+              ></span>
+
+              Sesión activa
+
+            </span>
+
+          }
+
+        </div>
+
+      </div>
+
+      <!-- Mensaje de éxito -->
+
+      @if (avatarSuccess()) {
+
+        <div
+          class="avatar-success"
+          role="status"
+        >
+
+          {{ avatarSuccess() }}
+
+        </div>
+
+      }
+
+      <!-- Componente de edición de fotografía -->
+
+      @if (showAvatarEditor()) {
+
+        <app-avatar-editor
+          [currentAvatar]="currentUser.avatar"
+          (closed)="closeAvatarEditor()"
+          (saved)="onAvatarSaved($event)"
+        />
+
+      }
+
+      <!-- Información personal -->
+
+      <div class="personal-information">
+
+        <h2 id="personal-title">
+          Información personal
+        </h2>
+
+        <dl class="information-list">
+
+          <div class="information-item">
+
+            <div class="information-icon">
+
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+
+                <circle cx="12" cy="7" r="4" />
+
+                <path
+                  d="M4 21v-2a8 8 0 0 1 16 0v2"
+                />
+
+              </svg>
+
+            </div>
+
+            <div class="information-content">
+
+              <dt>Nombre completo</dt>
+
+              <dd>{{ currentUser.name }}</dd>
+
+            </div>
+
+          </div>
+
+          <div class="information-item">
+
+            <div class="information-icon">
+
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+
+                <rect
+                  x="3"
+                  y="5"
+                  width="18"
+                  height="14"
+                  rx="2"
+                />
+
+                <path d="M3 7l9 6 9-6" />
+
+              </svg>
+
+            </div>
+
+            <div class="information-content">
+
+              <dt>Correo electrónico</dt>
+
+              <dd>{{ currentUser.email }}</dd>
+
+            </div>
+
+          </div>
+
+          <div class="information-item">
+
+            <div class="information-icon">
+
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+
+                <rect
+                  x="3"
+                  y="5"
+                  width="18"
+                  height="16"
+                  rx="2"
+                />
+
+                <path d="M16 3v4M8 3v4M3 10h18" />
+
+              </svg>
+
+            </div>
+
+            <div class="information-content">
+
+              <dt>Miembro desde</dt>
+
+              <dd>{{ memberSince() }}</dd>
+
+            </div>
+
+          </div>
+
+        </dl>
+
+      </div>
+
+    </section>
+
+    <!-- Accesos rápidos -->
+
+    <section
+      class="profile-card"
+      aria-labelledby="quick-links-title"
+    >
+
+      <h2 id="quick-links-title">
+        Accesos rápidos
+      </h2>
+
+      <p class="section-description">
+        Explora las funcionalidades de Webllitas.
+      </p>
+
+      <div class="quick-links">
+
+        <a
+          routerLink="/adoptar"
+          class="quick-link"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+
+            <path
+              d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0
+              L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8
+              L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"
+            />
+
+          </svg>
+
+          <span>Adoptar</span>
+
+          <small>
+            Encuentra una nueva compañía.
+          </small>
+
+        </a>
+
+        <a
+          routerLink="/registro-mascota"
+          class="quick-link"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+
+            <ellipse cx="5" cy="9" rx="2" ry="3" />
+
+            <ellipse cx="10" cy="5" rx="2" ry="3" />
+
+            <ellipse cx="16" cy="5" rx="2" ry="3" />
+
+            <ellipse cx="20" cy="10" rx="2" ry="3" />
+
+            <path
+              d="M12 12c-3 0-7 4-7 7
+              0 2 2 3 4 2l3-1 3 1
+              c2 1 4 0 4-2 0-3-4-7-7-7z"
+            />
+
+          </svg>
+
+          <span>Registrar mascota</span>
+
+          <small>Publica una huellita.</small>
+
+        </a>
+
+        <a
+          routerLink="/busqueda"
+          class="quick-link"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+
+            <circle cx="10.5" cy="10.5" r="7" />
+
+            <path d="M16 16l5 5" />
+
+          </svg>
+
+          <span>Buscar mascotas</span>
+
+          <small>
+            Encuentra mascotas mediante filtros.
+          </small>
+
+        </a>
+
+        <a
+          routerLink="/informacion"
+          class="quick-link"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+
+            <circle cx="12" cy="12" r="9" />
+
+            <path d="M12 11v6M12 7h.01" />
+
+          </svg>
+
+          <span>Información</span>
+
+          <small>
+            Conoce más sobre nuestra comunidad.
+          </small>
+
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- Mis publicaciones -->
+
+    <app-my-publications />
+
+    <!-- Mascotas favoritas -->
+
+    <app-favorites />
+
+    <!-- Administración de sesión -->
+
+    <section
+      class="profile-card"
+      aria-labelledby="session-title"
+    >
+
+      <h2 id="session-title">
+        Administrar sesión
+      </h2>
+
+      <p class="section-description">
+        Cierra tu sesión cuando termines de utilizar
+        Webllitas, especialmente si estás en un
+        dispositivo compartido.
+      </p>
+
+      @if (showLogoutConfirmation()) {
+
+        <div class="logout-confirmation">
+
+          <h3>¿Deseas cerrar sesión?</h3>
+
+          <p>
+            Podrás volver a ingresar utilizando tu
+            correo electrónico y contraseña.
+          </p>
+
+          <div class="confirmation-actions">
+
+            <button
+              type="button"
+              class="secondary-button"
+              (click)="cancelLogout()"
+            >
+              Cancelar
+            </button>
+
+            <button
+              type="button"
+              class="danger-button"
+              (click)="logout()"
+            >
+              Sí, cerrar sesión
+            </button>
+
+          </div>
+
+        </div>
+
+      } @else {
+
+        <button
+          type="button"
+          class="logout-button"
+          (click)="openLogoutConfirmation()"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+
+            <path
+              d="M10 17l5-5-5-5M15 12H3
+              M15 3h4a2 2 0 0 1 2 2v14
+              a2 2 0 0 1-2 2h-4"
+            />
+
+          </svg>
+
+          Cerrar sesión
+
+        </button>
+
+      }
+
+    </section>
+
+  } @else {
+
+    <section class="profile-card empty-state">
+
+      <h2>No tienes una sesión activa</h2>
+
+      <p>
+        Inicia sesión para consultar la información
+        de tu perfil.
+      </p>
+
+      <a
+        routerLink="/login"
+        class="primary-button"
+      >
+        Iniciar sesión
+      </a>
+
+    </section>
+
+  }
+
+  <!-- Volver al inicio -->
+
+  <a
+    routerLink="/inicio"
+    class="back-link"
+  >
+
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+
+      <path d="M19 12H5M12 19l-7-7 7-7" />
+
+    </svg>
+
+    Volver al inicio
+
+  </a>
+
+</div>
