@@ -1,0 +1,370 @@
+
+:host {
+  display: block;
+  min-width: 0;
+
+  --register-green: #209c73;
+  --register-dark: #117957;
+  --register-white: #ffffff;
+  --register-text: #1f2937;
+  --register-muted: #6b7280;
+  --register-border: #9ca3af;
+  --register-divider: #d1d5db;
+  --register-error: #b91c1c;
+  --register-radius: 10px;
+}
+
+.register-page {
+  width: 100%;
+  min-width: 0;
+  max-width: 1400px;
+  margin-inline: auto;
+  font-family: inherit;
+}
+
+.register-page,
+.register-page * {
+  box-sizing: border-box;
+}
+
+/* Encabezado */
+
+.register-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 28px;
+  padding-bottom: 28px;
+  border-bottom: 2px solid var(--register-border);
+}
+
+.brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+
+.brand-logo {
+  display: block;
+  width: 240px;
+  max-width: 100%;
+  height: auto;
+}
+
+.header-content {
+  min-width: 0;
+}
+
+.header-content h1 {
+  margin: 0 0 12px;
+  color: var(--register-green);
+  font-family: inherit;
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.header-content p,
+.form-description {
+  margin: 0;
+  color: var(--register-muted);
+  line-height: 1.5;
+}
+
+/* Contenedor del formulario */
+
+.form-card {
+  width: 100%;
+  padding: 20px;
+  background: var(--register-white);
+  border: 1px solid var(--register-border);
+  border-radius: var(--register-radius);
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.12);
+}
+
+.form-card h2 {
+  margin: 0 0 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--register-divider);
+  color: var(--register-text);
+  font-size: 24px;
+}
+
+.required-note {
+  margin: 16px 0 24px;
+  color: var(--register-muted);
+  font-size: 13px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px 24px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  color: var(--register-text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Campos del formulario */
+
+.form-field input:not([type='file']),
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 12px 14px;
+  background: var(--register-white);
+  border: 1px solid var(--register-border);
+  border-radius: 8px;
+  color: var(--register-text);
+  font: inherit;
+}
+
+.form-field textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: var(--register-muted);
+}
+
+.form-field [aria-invalid='true'] {
+  border-color: var(--register-error);
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: var(--register-dark);
+  outline: 2px solid var(--register-dark);
+}
+
+.field-error {
+  min-height: 16px;
+  color: var(--register-error);
+  font-size: 12px;
+}
+
+.field-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.character-counter {
+  color: var(--register-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* Carga de fotografía */
+
+.image-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 24px 12px;
+  background: #f8faf9;
+  border: 2px dashed var(--register-border);
+  border-radius: var(--register-radius);
+  text-align: center;
+}
+
+.upload-icon {
+  width: 48px;
+  height: 48px;
+  color: var(--register-green);
+}
+
+.image-preview {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  max-height: 260px;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.image-upload input[type='file'] {
+  width: 100%;
+  max-width: 320px;
+  color: var(--register-text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.image-upload input::file-selector-button {
+  margin-right: 10px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--register-dark);
+  color: var(--register-white);
+  font: inherit;
+  cursor: pointer;
+}
+
+.image-help {
+  margin: 0;
+  color: var(--register-muted);
+  font-size: 13px;
+}
+
+/* Botones */
+
+.form-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--register-divider);
+}
+
+.primary-button,
+.secondary-button,
+.remove-image-button {
+  min-height: 46px;
+  padding: 12px 18px;
+  border: 1px solid var(--register-dark);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary-button {
+  background: var(--register-dark);
+  color: var(--register-white);
+}
+
+.primary-button:hover:not(:disabled) {
+  background: #0d6246;
+}
+
+.primary-button:disabled {
+  background: #e5e7eb;
+  border-color: var(--register-divider);
+  color: #6b7280;
+  cursor: not-allowed;
+}
+
+.secondary-button {
+  background: var(--register-white);
+  color: var(--register-dark);
+}
+
+.secondary-button:hover {
+  background: #e8f5ef;
+}
+
+.remove-image-button {
+  background: var(--register-white);
+  border-color: var(--register-error);
+  color: var(--register-error);
+  font-size: 13px;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--register-dark);
+  outline-offset: 3px;
+}
+
+/* Mensajes de resultado */
+
+.success-message,
+.error-message {
+  margin-bottom: 24px;
+  padding: 16px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.success-message {
+  background: #ecfdf5;
+  color: #065f46;
+}
+
+.success-message p {
+  margin: 8px 0;
+}
+
+.success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.success-actions a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.error-message {
+  background: #fef2f2;
+  color: var(--register-error);
+}
+
+/* Tabletas */
+
+@media (min-width: 768px) {
+
+  .form-grid,
+  .form-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-card {
+    padding: 32px;
+  }
+
+  .brand-logo {
+    width: 280px;
+  }
+
+}
+
+/* Escritorio */
+
+@media (min-width: 1280px) {
+
+  .register-header {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 2.5fr);
+    gap: 40px;
+  }
+
+  .brand-logo {
+    width: 320px;
+  }
+
+  .form-card {
+    padding: 36px;
+  }
+
+}
