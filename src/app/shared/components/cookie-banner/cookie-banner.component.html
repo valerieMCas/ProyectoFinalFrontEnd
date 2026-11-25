@@ -1,0 +1,90 @@
+
+@if (consent() === null) {
+
+  <section
+    class="cookie-banner"
+    aria-labelledby="cookie-title"
+  >
+
+    <div class="cookie-heading">
+
+      <svg
+        viewBox="0 0 24 24"
+        class="cookie-icon"
+        aria-hidden="true"
+      >
+        <path
+          d="M12 3a9 9 0 1 0 9 9
+          5 5 0 0 1-5-5
+          4 4 0 0 1-4-4z"
+        />
+        <circle cx="8" cy="9" r="1" />
+        <circle cx="7" cy="15" r="1" />
+        <circle cx="13" cy="17" r="1" />
+      </svg>
+
+      <h2 id="cookie-title">
+        Preferencias de cookies
+      </h2>
+
+    </div>
+
+    <p>
+      Utilizamos cookies para recordar tus preferencias
+      y facilitar tu experiencia en Webllitas.
+      Puedes aceptar o rechazar las cookies opcionales.
+    </p>
+
+    <p class="cookie-note">
+      No almacenamos contraseñas en cookies.
+    </p>
+
+    <div class="cookie-actions">
+
+      <button
+        type="button"
+        class="reject-button"
+        (click)="reject()"
+      >
+        Rechazar
+      </button>
+
+      <button
+        type="button"
+        class="accept-button"
+        (click)="accept()"
+      >
+        Aceptar
+      </button>
+
+    </div>
+
+  </section>
+
+} @else {
+
+  <button
+    type="button"
+    class="preferences-button"
+    (click)="changePreferences()"
+    aria-label="Cambiar preferencias de cookies"
+    title="Preferencias de cookies"
+  >
+
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+
+      <path
+        d="M12 3a9 9 0 1 0 9 9
+        5 5 0 0 1-5-5
+        4 4 0 0 1-4-4z"
+      />
+
+      <circle cx="8" cy="9" r="1" />
+      <circle cx="7" cy="15" r="1" />
+      <circle cx="13" cy="17" r="1" />
+
+    </svg>
+
+  </button>
+
+}

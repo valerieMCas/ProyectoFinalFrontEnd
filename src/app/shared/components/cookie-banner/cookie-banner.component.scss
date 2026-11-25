@@ -1,0 +1,163 @@
+
+:host {
+  display: block;
+}
+
+.cookie-banner {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  z-index: 80;
+
+  box-sizing: border-box;
+
+  padding: 24px;
+
+  background-color: #ffffff;
+  color: #1f2937;
+
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+
+  max-height: calc(100dvh - 100px);
+  overflow-y: auto;
+}
+
+.cookie-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 14px;
+}
+
+.cookie-heading h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #117957;
+}
+
+.cookie-icon,
+.preferences-button svg {
+  width: 30px;
+  height: 30px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  flex-shrink: 0;
+}
+
+.cookie-icon {
+  color: #209c73;
+}
+
+.cookie-banner p {
+  margin: 0 0 12px;
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.cookie-banner .cookie-note {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.cookie-actions {
+  display: flex;
+  gap: 12px;
+
+  margin-top: 20px;
+}
+
+.accept-button,
+.reject-button {
+  flex: 1;
+
+  min-height: 44px;
+  padding: 10px;
+
+  border: 1px solid #117957;
+  border-radius: 8px;
+
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.accept-button {
+  background-color: #117957;
+  color: #ffffff;
+}
+
+.accept-button:hover {
+  background-color: #0d6045;
+}
+
+.reject-button {
+  background-color: #ffffff;
+  color: #117957;
+}
+
+.reject-button:hover {
+  background-color: #e8f5ef;
+}
+
+.preferences-button {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 80;
+
+  display: grid;
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+
+  background-color: #117957;
+  color: #ffffff;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid #209c73;
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+
+  .cookie-banner {
+    left: auto;
+    right: 24px;
+    bottom: 24px;
+
+    width: 420px;
+    max-width: calc(100vw - 48px);
+  }
+
+}
+
+@media (min-width: 1280px) {
+
+  .cookie-banner {
+    width: 460px;
+    padding: 28px;
+  }
+
+}
