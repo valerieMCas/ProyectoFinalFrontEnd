@@ -1,0 +1,435 @@
+
+<section
+  class="location-card"
+  aria-labelledby="location-title"
+>
+
+  <header class="location-header">
+
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+
+      <path
+        d="M20 10c0 6-8 11-8 11S4 16 4 10
+        a8 8 0 1 1 16 0z"
+      />
+
+      <circle cx="12" cy="10" r="3" />
+
+    </svg>
+
+    <div>
+
+      <h2 id="location-title">
+        Tu ubicación
+      </h2>
+
+      <p>
+        Consulta tu ubicación y explora los puntos
+        de referencia más cercanos en el mapa.
+      </p>
+
+    </div>
+
+  </header>
+
+  <!-- Acciones de ubicación -->
+
+  <div class="location-actions">
+
+    <button
+      type="button"
+      class="primary-button"
+      [disabled]="loading()"
+      (click)="requestLocation()"
+    >
+
+      @if (loading()) {
+
+        Obteniendo ubicación...
+
+      } @else {
+
+        Usar mi ubicación actual
+
+      }
+
+    </button>
+
+    <button
+      type="button"
+      class="secondary-button"
+      [disabled]="loading()"
+      [attr.aria-expanded]="showManualForm()"
+      (click)="toggleManualForm()"
+    >
+
+      @if (showManualForm()) {
+
+        Ocultar ubicación manual
+
+      } @else {
+
+        Ingresar ubicación manualmente
+
+      }
+
+    </button>
+
+  </div>
+
+  <!-- Mensajes -->
+
+  @if (errorMessage()) {
+
+    <p class="error-message" role="alert">
+      {{ errorMessage() }}
+    </p>
+
+  }
+
+  @if (successMessage()) {
+
+    <p class="success-message" role="status">
+      {{ successMessage() }}
+    </p>
+
+  }
+
+  <!-- Formulario manual -->
+
+  @if (showManualForm()) {
+
+    <form
+      class="manual-form"
+      [formGroup]="manualForm"
+      (ngSubmit)="saveManualLocation()"
+      novalidate
+    >
+
+      <h3>Ubicación manual</h3>
+
+      <div class="coordinates-grid">
+
+        <div class="form-field">
+
+          <label for="latitude">
+            Latitud
+          </label>
+
+          <input
+            id="latitude"
+            type="number"
+            formControlName="latitude"
+            placeholder="Ej. 5.0689"
+            min="-90"
+            max="90"
+            step="any"
+            required
+          />
+
+          @if (
+            manualForm.controls.latitude.touched &&
+            manualForm.controls.latitude.invalid
+          ) {
+
+            <small class="field-error">
+              Ingresa una latitud entre -90 y 90.
+            </small>
+
+          }
+
+        </div>
+
+        <div class="form-field">
+
+          <label for="longitude">
+            Longitud
+          </label>
+
+          <input
+            id="longitude"
+            type="number"
+            formControlName="longitude"
+            placeholder="Ej. -75.5174"
+            min="-180"
+            max="180"
+            step="any"
+            required
+          />
+
+          @if (
+            manualForm.controls.longitude.touched &&
+            manualForm.controls.longitude.invalid
+          ) {
+
+            <small class="field-error">
+              Ingresa una longitud entre -180 y 180.
+            </small>
+
+          }
+
+        </div>
+
+      </div>
+
+      <button
+        type="submit"
+        class="primary-button"
+        [disabled]="manualForm.invalid || loading()"
+      >
+
+        Confirmar ubicación
+
+      </button>
+
+    </form>
+
+  }
+
+  <!-- Resultado de geolocalización -->
+
+  @if (location(); as currentLocation) {
+
+    <section class="location-result">
+
+      <h3>Ubicación establecida</h3>
+
+      <dl class="coordinates-grid">
+
+        <div>
+
+          <dt>Latitud</dt>
+
+          <dd>
+            {{ formatCoordinate(currentLocation.latitude) }}
+          </dd>
+
+        </div>
+
+        <div>
+
+          <dt>Longitud</dt>
+
+          <dd>
+            {{ formatCoordinate(currentLocation.longitude) }}
+          </dd>
+
+        </div>
+
+        <div>
+
+          <dt>Origen</dt>
+
+          <dd>
+            {{
+              currentLocation.source === 'browser'
+                ? 'Navegador'
+                : 'Manual'
+            }}
+          </dd>
+
+        </div>
+
+        @if (currentLocation.accuracy !== null) {
+
+          <div>
+
+            <dt>Precisión aproximada</dt>
+
+            <dd>
+              {{ currentLocation.accuracy.toFixed(0) }} m
+            </dd>
+
+          </div>
+
+        }
+
+      </dl>
+
+      <!-- Punto más cercano -->
+
+      @if (nearestPoint(); as nearest) {
+
+        <div class="nearest-point">
+
+          <span>
+            Punto de referencia más cercano
+          </span>
+
+          <strong>
+            {{ nearest.point.name }}
+          </strong>
+
+          <p>
+            Distancia aproximada:
+            {{ formatDistance(nearest.distance) }} km
+          </p>
+
+          <small>
+            Distancia geográfica, no distancia por carretera.
+          </small>
+
+        </div>
+
+      }
+
+      <!-- Encabezado del mapa -->
+
+      <div class="map-header">
+
+        <h3>Mapa de ubicación</h3>
+
+        <button
+          type="button"
+          class="secondary-button"
+          [attr.aria-expanded]="showMap()"
+          (click)="toggleMap()"
+        >
+
+          {{ showMap()
+            ? 'Ocultar mapa'
+            : 'Mostrar mapa' }}
+
+        </button>
+
+      </div>
+
+      <!-- Mapa interactivo -->
+
+      @if (showMap()) {
+
+        <div class="map-wrapper">
+
+          <div
+            #mapContainer
+            class="location-map"
+            role="region"
+            aria-label="Mapa interactivo de ubicación"
+          ></div>
+
+          <div class="map-legend">
+
+            <div class="legend-item">
+
+              <span class="legend-dot user-dot"></span>
+
+              Tu ubicación
+
+            </div>
+
+            <div class="legend-item">
+
+              <span class="legend-dot reference-dot"></span>
+
+              Punto de referencia
+
+            </div>
+
+            <div class="legend-item">
+
+              <span class="legend-dot nearest-dot"></span>
+
+              Punto más cercano
+
+            </div>
+
+          </div>
+
+        </div>
+
+      }
+
+      <!-- Lista de puntos cercanos -->
+
+      <section class="nearby-section">
+
+        <h3>Puntos de referencia cercanos</h3>
+
+        <p class="nearby-description">
+          Ordenados de menor a mayor distancia.
+        </p>
+
+        <ul class="nearby-list">
+
+          @for (
+            item of nearbyPoints();
+            track item.point.id;
+            let first = $first
+          ) {
+
+            <li class="nearby-item">
+
+              <div class="point-information">
+
+                <span
+                  class="point-dot"
+                  [class.closest-dot]="first"
+                ></span>
+
+                <div>
+
+                  <strong>
+                    {{ item.point.name }}
+                  </strong>
+
+                  @if (first) {
+
+                    <small>Más cercano</small>
+
+                  }
+
+                </div>
+
+              </div>
+
+              <span class="point-distance">
+
+                {{ formatDistance(item.distance) }} km
+
+              </span>
+
+            </li>
+
+          }
+
+        </ul>
+
+        <p class="reference-note">
+          Los municipios son puntos geográficos
+          de referencia y no corresponden a refugios
+          ni ubicaciones de mascotas.
+        </p>
+
+      </section>
+
+      <button
+        type="button"
+        class="delete-button"
+        [disabled]="loading()"
+        (click)="clearLocation()"
+      >
+
+        Eliminar ubicación
+
+      </button>
+
+    </section>
+
+  }
+
+  <p class="privacy-note">
+    Tu ubicación se consulta con tu autorización
+    y no se almacena en cookies ni en localStorage.
+    El mapa utiliza cartografía externa de OpenStreetMap
+    y requiere conexión a internet.
+  </p>
+
+</section>
