@@ -1,0 +1,575 @@
+
+<div class="search-page">
+
+  <!-- Encabezado -->
+
+  <header class="search-header">
+
+    <div class="brand">
+
+      <img
+        src="images/logo/logo-webllitas.png"
+        alt="Logo de Webllitas"
+        class="brand-logo"
+      />
+
+    </div>
+
+    <div class="header-content">
+
+      <h1>Búsqueda avanzada</h1>
+
+      <p>
+        Encuentra una huellita utilizando nuestros
+        filtros de búsqueda. Consulta mascotas en
+        adopción, perdidas o encontradas.
+      </p>
+
+    </div>
+
+  </header>
+
+  <!-- Geolocalización y mapa -->
+
+  <app-location />
+
+  <!-- Formulario de búsqueda -->
+
+  <section
+    class="filter-card"
+    aria-labelledby="filter-title"
+  >
+
+    <h2 id="filter-title">
+      Filtros de búsqueda
+    </h2>
+
+    <form
+      [formGroup]="searchForm"
+      (ngSubmit)="applyFilters()"
+    >
+
+      <div class="filter-grid">
+
+        <!-- Buscador principal -->
+
+        <div class="form-field full-width">
+
+          <label for="search-term">
+            Buscar mascota
+          </label>
+
+          <div class="search-box">
+
+            <svg
+              viewBox="0 0 24 24"
+              class="search-icon"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+
+              <circle cx="10" cy="10" r="7" />
+              <path d="M15 15l6 6" />
+
+            </svg>
+
+            <input
+              id="search-term"
+              type="search"
+              formControlName="term"
+              placeholder="Buscar por nombre o raza..."
+            />
+
+          </div>
+
+        </div>
+
+        <!-- Especie -->
+
+        <div class="form-field">
+
+          <label for="search-species">
+            Especie
+          </label>
+
+          <select
+            id="search-species"
+            formControlName="species"
+          >
+
+            @for (
+              option of speciesOptions;
+              track option.value
+            ) {
+
+              <option [value]="option.value">
+                {{ option.label }}
+              </option>
+
+            }
+
+          </select>
+
+        </div>
+
+        <!-- Estado -->
+
+        <div class="form-field">
+
+          <label for="search-status">
+            Estado
+          </label>
+
+          <select
+            id="search-status"
+            formControlName="status"
+          >
+
+            @for (
+              option of statusOptions;
+              track option.value
+            ) {
+
+              <option [value]="option.value">
+                {{ option.label }}
+              </option>
+
+            }
+
+          </select>
+
+        </div>
+
+        <!-- Sexo -->
+
+        <div class="form-field">
+
+          <label for="search-sex">
+            Sexo
+          </label>
+
+          <select
+            id="search-sex"
+            formControlName="sex"
+          >
+
+            @for (
+              option of sexOptions;
+              track option.value
+            ) {
+
+              <option [value]="option.value">
+                {{ option.label }}
+              </option>
+
+            }
+
+          </select>
+
+        </div>
+
+        <!-- Ubicación -->
+
+        <div class="form-field">
+
+          <label for="search-location">
+            Ubicación
+          </label>
+
+          <input
+            id="search-location"
+            type="text"
+            formControlName="location"
+            placeholder="Ej. Manizales, Caldas"
+          />
+
+        </div>
+
+      </div>
+
+      <!-- Botones -->
+
+      <div class="filter-actions">
+
+        <button
+          type="button"
+          class="secondary-button"
+          (click)="clearFilters()"
+        >
+
+          Limpiar filtros
+
+        </button>
+
+        <button
+          type="submit"
+          class="primary-button"
+        >
+
+          Buscar mascotas
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </section>
+
+  <!-- Información de favoritos -->
+
+  <section class="register-banner">
+
+    @if (isAuthenticated()) {
+
+      <div>
+
+        <h2>Mis huellitas favoritas</h2>
+
+        <p>
+          Tienes {{ favoriteCount() }}
+          {{ favoriteCount() === 1
+            ? 'mascota favorita'
+            : 'mascotas favoritas' }}.
+          Guarda y organiza las que más te interesan.
+        </p>
+
+      </div>
+
+      <a
+        routerLink="/perfil"
+        class="primary-button"
+      >
+
+        Ver mis favoritos
+
+      </a>
+
+    } @else {
+
+      <div>
+
+        <h2>Guarda tus huellitas favoritas</h2>
+
+        <p>
+          Inicia sesión para guardar las mascotas
+          que más te interesan y organizar
+          tu lista de favoritos.
+        </p>
+
+      </div>
+
+      <a
+        routerLink="/login"
+        class="primary-button"
+      >
+
+        Iniciar sesión
+
+      </a>
+
+    }
+
+  </section>
+
+  <!-- Resultados -->
+
+  <section
+    class="results-section"
+    aria-labelledby="results-title"
+  >
+
+    <div class="results-header">
+
+      <div>
+
+        <h2 id="results-title">
+          Resultados de búsqueda
+        </h2>
+
+        <p
+          class="results-counter"
+          aria-live="polite"
+        >
+
+          {{ filteredPets().length }}
+
+          {{ filteredPets().length === 1
+            ? 'mascota encontrada'
+            : 'mascotas encontradas' }}
+
+        </p>
+
+      </div>
+
+      @if (activeFilterCount() > 0) {
+
+        <span class="filter-counter">
+
+          {{ activeFilterCount() }}
+
+          {{ activeFilterCount() === 1
+            ? 'filtro activo'
+            : 'filtros activos' }}
+
+        </span>
+
+      }
+
+    </div>
+
+    <!-- Mensajes de favoritos -->
+
+    <div aria-live="polite">
+
+      @if (favoriteMessage()) {
+
+        <p class="results-counter">
+
+          {{ favoriteMessage() }}
+
+        </p>
+
+      }
+
+    </div>
+
+    @if (favoriteError()) {
+
+      <p role="alert">
+
+        {{ favoriteError() }}
+
+      </p>
+
+    }
+
+    @if (filteredPets().length > 0) {
+
+      <div class="pets-grid">
+
+        @for (pet of filteredPets(); track pet.id) {
+
+          <article class="pet-item">
+
+            <!-- Estado de la mascota -->
+
+            <span
+              class="pet-status"
+              [class.status-adoption]="
+                pet.status === 'adopcion'
+              "
+              [class.status-lost]="
+                pet.status === 'perdida'
+              "
+              [class.status-found]="
+                pet.status === 'encontrada'
+              "
+            >
+
+              {{ getStatusLabel(pet.status) }}
+
+            </span>
+
+            <!-- Componente reutilizable -->
+
+            <app-pet-card [pet]="pet" />
+
+            <button
+              type="button"
+              class="primary-button"
+              [attr.aria-expanded]="
+                selectedPet()?.id === pet.id
+              "
+              [attr.aria-label]="
+                'Consultar detalles de ' + pet.name
+              "
+              (click)="selectedPet()?.id === pet.id
+                ? closeDetails()
+                : showDetails(pet)"
+            >
+
+              {{ selectedPet()?.id === pet.id
+                ? 'Ocultar detalles'
+                : 'Ver detalles' }}
+
+            </button>
+
+            <!-- Botón de favoritos -->
+
+            @if (isAuthenticated()) {
+
+              <button
+                type="button"
+                [class.primary-button]="isFavorite(pet.id)"
+                [class.secondary-button]="!isFavorite(pet.id)"
+                [attr.aria-pressed]="isFavorite(pet.id)"
+                [attr.aria-label]="
+                  'Favorito: ' + pet.name
+                "
+                (click)="toggleFavorite(pet)"
+              >
+
+                {{ isFavorite(pet.id)
+                  ? '♥ Quitar de favoritos'
+                  : '♡ Agregar a favoritos' }}
+
+              </button>
+
+            } @else {
+
+              <a
+                routerLink="/login"
+                class="secondary-button"
+                [attr.aria-label]="
+                  'Iniciar sesión para guardar a ' + pet.name
+                "
+              >
+
+                ♡ Guardar favorito
+
+              </a>
+
+            }
+
+            <!-- Detalles de la mascota -->
+
+            @if (selectedPet()?.id === pet.id) {
+
+              <section
+                class="pet-details"
+                [attr.aria-label]="
+                  'Información de ' + pet.name
+                "
+              >
+
+                <h3>Conoce a {{ pet.name }}</h3>
+
+                <p>{{ pet.description }}</p>
+
+                <dl>
+
+                  <dt>Nombre</dt>
+                  <dd>{{ pet.name }}</dd>
+
+                  <dt>Especie</dt>
+                  <dd>
+                    {{ getSpeciesLabel(pet.species) }}
+                  </dd>
+
+                  <dt>Raza</dt>
+                  <dd>{{ pet.breed }}</dd>
+
+                  <dt>Edad</dt>
+                  <dd>{{ pet.age }}</dd>
+
+                  <dt>Sexo</dt>
+                  <dd>{{ getSexLabel(pet.sex) }}</dd>
+
+                  <dt>Estado</dt>
+                  <dd>
+                    {{ getStatusLabel(pet.status) }}
+                  </dd>
+
+                  <dt>Ubicación</dt>
+                  <dd>
+                    {{ pet.location || 'No registrada' }}
+                  </dd>
+
+                </dl>
+
+                <button
+                  type="button"
+                  class="secondary-button"
+                  (click)="closeDetails()"
+                >
+
+                  Cerrar detalles
+
+                </button>
+
+              </section>
+
+            }
+
+          </article>
+
+        }
+
+      </div>
+
+    } @else {
+
+      <!-- Sin resultados -->
+
+      <div class="empty-state">
+
+        <svg
+          viewBox="0 0 24 24"
+          class="empty-icon"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+
+          <circle cx="10" cy="10" r="7" />
+          <path d="M15 15l6 6" />
+
+        </svg>
+
+        <h3>No encontramos mascotas</h3>
+
+        <p>
+          No hay mascotas que coincidan con los
+          filtros seleccionados. Intenta realizar
+          una nueva búsqueda.
+        </p>
+
+        <button
+          type="button"
+          class="primary-button"
+          (click)="clearFilters()"
+        >
+
+          Limpiar filtros
+
+        </button>
+
+      </div>
+
+    }
+
+  </section>
+
+  <!-- Invitación a registrar mascotas -->
+
+  <section class="register-banner">
+
+    <div>
+
+      <h2>¿No encuentras la huellita que buscas?</h2>
+
+      <p>
+        Registra una mascota perdida, encontrada
+        o que esté buscando un nuevo hogar.
+      </p>
+
+    </div>
+
+    <a
+      routerLink="/registro-mascota"
+      class="primary-button"
+    >
+
+      Registrar mascota
+
+    </a>
+
+  </section>
+
+</div>
