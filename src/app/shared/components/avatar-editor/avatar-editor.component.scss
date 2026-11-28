@@ -1,0 +1,191 @@
+
+:host {
+  display: block;
+  min-width: 0;
+
+  --green: #209c73;
+  --dark: #117957;
+  --light: #e8f5ef;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #9ca3af;
+  --divider: #d1d5db;
+  --error: #b91c1c;
+}
+
+.avatar-editor,
+.upload-area {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--divider);
+  border-radius: 8px;
+}
+
+.avatar-editor {
+  margin-top: 24px;
+  background: #f8faf9;
+}
+
+.avatar-editor :is(h3, h4) {
+  margin: 0;
+  color: var(--text);
+  font-size: 17px;
+}
+
+.avatar-editor p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.upload-area {
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 24px 12px;
+  background: #fff;
+  border: 2px dashed var(--border);
+  color: var(--dark);
+  text-align: center;
+  cursor: pointer;
+}
+
+.upload-area:is(:hover, :focus-within) {
+  background: var(--light);
+  border-color: var(--green);
+}
+
+.upload-area svg {
+  width: 32px;
+  height: 32px;
+}
+
+.upload-area small,
+.preview-section small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.upload-area input {
+  width: 100%;
+  max-width: 340px;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.upload-area input::file-selector-button {
+  margin-right: 8px;
+  padding: 10px;
+  background: var(--light);
+  border: 1px solid var(--green);
+  border-radius: 6px;
+  color: var(--dark);
+  cursor: pointer;
+}
+
+.preview-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.preview-image {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border: 2px solid var(--green);
+  border-radius: 50%;
+}
+
+.avatar-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.avatar-actions .btn {
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 8px;
+}
+
+.avatar-actions .btn-primary {
+  background: var(--dark);
+  color: #fff;
+}
+
+.avatar-actions .btn-primary:hover:not(:disabled) {
+  background: #0d6246;
+}
+
+.avatar-actions .btn-secondary {
+  background: #fff;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.avatar-actions .btn-secondary:hover {
+  background: #f3f4f6;
+}
+
+.avatar-error {
+  padding: 14px;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  color: var(--error);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.loading-message {
+  text-align: center;
+}
+
+.remove-avatar-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--divider);
+  color: var(--error);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.remove-avatar-button svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.remove-avatar-button:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+:is(button, input):focus-visible {
+  outline-color: var(--dark);
+}
+
+@media (min-width: 768px) {
+
+  .avatar-editor {
+    padding: 24px;
+  }
+
+  .avatar-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+}

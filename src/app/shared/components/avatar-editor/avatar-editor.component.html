@@ -1,0 +1,153 @@
+
+<section
+  class="avatar-editor"
+  aria-labelledby="avatar-editor-title"
+>
+
+  <h3 id="avatar-editor-title">
+    Fotografía de perfil
+  </h3>
+
+  <p>
+    Personaliza tu perfil seleccionando
+    una imagen desde tu dispositivo.
+  </p>
+
+  <label
+    for="avatar-input"
+    class="upload-area"
+  >
+
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+
+      <path
+        d="M12 16V4M7 9l5-5 5 5
+        M4 16v4h16v-4"
+      />
+
+    </svg>
+
+    <strong>Seleccionar imagen</strong>
+
+    <small>
+      JPG, PNG o WEBP. Máximo 1 MB.
+    </small>
+
+    <input
+      id="avatar-input"
+      type="file"
+      accept="image/jpeg,image/png,image/webp"
+      (change)="onAvatarSelected($event)"
+    />
+
+  </label>
+
+  @if (imageLoading()) {
+
+    <p
+      class="loading-message"
+      role="status"
+    >
+      Procesando imagen...
+    </p>
+
+  }
+
+  @if (avatarError()) {
+
+    <div
+      class="avatar-error"
+      role="alert"
+    >
+
+      {{ avatarError() }}
+
+    </div>
+
+  }
+
+  @if (avatarPreview(); as preview) {
+
+    <div class="preview-section">
+
+      <h4>Vista previa</h4>
+
+      <img
+        [src]="preview"
+        alt="Vista previa de la nueva fotografía"
+        class="preview-image"
+      />
+
+      <small>
+        La fotografía se actualizará al guardar.
+      </small>
+
+    </div>
+
+  }
+
+  <div class="avatar-actions">
+
+    <button
+      type="button"
+      class="btn btn-secondary"
+      (click)="closeAvatarEditor()"
+    >
+      Cancelar
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-primary"
+      (click)="saveAvatar()"
+      [disabled]="
+        !avatarPreview() || imageLoading()
+      "
+    >
+      Guardar foto
+    </button>
+
+  </div>
+
+  @if (currentAvatar()) {
+
+    <button
+      type="button"
+      class="remove-avatar-button"
+      (click)="removeAvatar()"
+      [disabled]="imageLoading()"
+    >
+
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+
+        <path
+          d="M3 6h18M8 6V3h8v3
+          M5 6l1 15h12l1-15
+          M10 10v7M14 10v7"
+        />
+
+      </svg>
+
+      Eliminar fotografía actual
+
+    </button>
+
+  }
+
+</section>
